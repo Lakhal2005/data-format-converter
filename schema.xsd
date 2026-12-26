@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="university">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="department">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="head">
+                <xs:complexType>
+                  <xs:simpleContent>
+                    <xs:extension base="xs:string">
+                      <xs:attribute name="active" type="xs:boolean"/>
+                    </xs:extension>
+                  </xs:simpleContent>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="founded" type="xs:date"/>
+              <xs:element name="budget" type="xs:decimal"/>
+              <xs:element name="courses">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="course" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="title" type="xs:string"/>
+                          <xs:element name="hours" type="xs:integer"/>
+                          <xs:element name="topics">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="topic" minOccurs="0" maxOccurs="unbounded">
+                                  <xs:complexType>
+                                    <xs:simpleContent>
+                                      <xs:extension base="xs:string">
+                                        <xs:attribute name="level" type="xs:string"/>
+                                      </xs:extension>
+                                    </xs:simpleContent>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:integer"/>
+                        <xs:attribute name="credits" type="xs:integer"/>
+                        <xs:attribute name="mandatory" type="xs:boolean"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="id" type="xs:integer"/>
+            <xs:attribute name="code" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="name" type="xs:string"/>
+      <xs:attribute name="city" type="xs:string"/>
+      <xs:attribute name="public" type="xs:boolean"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

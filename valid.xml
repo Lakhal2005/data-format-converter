@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<university name="USMBA" city="Fes" public="true">
+  <department id="101" code="CS-WISD">
+    <head active="true">Dr. Amrani</head>
+    <founded>2005-09-15</founded>
+    <budget>1250000.75</budget>
+    <courses>
+      <course id="1" credits="4" mandatory="true">
+        <title>Interoperability and Data Exchange</title>
+        <hours>36</hours>
+        <topics>
+          <topic level="intermediate">XML and XSD</topic>
+          <topic level="advanced">JSON and YAML</topic>
+        </topics>
+      </course>
+      <course id="2" credits="5" mandatory="false">
+        <title>Machine Learning</title>
+        <hours>48</hours>
+        <topics>
+          <topic level="beginner">Decision Trees</topic>
+        </topics>
+      </course>
+    </courses>
+  </department>
+</university>

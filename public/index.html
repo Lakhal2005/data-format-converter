@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Format Converter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Data Format Converter</h1>
+
+  <div class="formats">
+    <div>
+      <p><strong>Input Format:</strong></p>
+      <button class="format-btn source-btn active" data-format="json">JSON</button>
+      <button class="format-btn source-btn" data-format="xml">XML</button>
+      <button class="format-btn source-btn" data-format="yaml">YAML</button>
+    </div>
+
+    <div>
+      <p><strong>Output Format:</strong></p>
+      <button class="format-btn target-btn" data-format="json">JSON</button>
+      <button class="format-btn target-btn active" data-format="xml">XML</button>
+      <button class="format-btn target-btn" data-format="yaml">YAML</button>
+      <button class="format-btn target-btn" data-format="xsd">XSD</button>
+    </div>
+  </div>
+
+  <div class="editors">
+    <div>
+      <label for="inputData"><strong>Input:</strong></label>
+      <textarea id="inputData" placeholder="Paste your JSON, XML, or YAML here..."></textarea>
+    </div>
+    <div>
+      <label for="outputData"><strong>Output:</strong></label>
+      <textarea id="outputData" readonly placeholder="Converted result will appear here..."></textarea>
+    </div>
+  </div>
+
+  <button id="convertBtn">Convert</button>
+  <p id="errorMsg"></p>
+
+  <!-- XSD Validation Section -->
+  <section class="validation-section">
+    <h2>XSD Validator</h2>
+
+    <div class="editors">
+      <div>
+        <div class="editor-header">
+          <label for="valXmlInput"><strong>XML Document:</strong></label>
+          <input type="file" id="xmlFileInput" accept=".xml" hidden />
+          <button type="button" class="upload-btn" id="uploadXmlBtn">Upload XML</button>
+        </div>
+        <textarea id="valXmlInput" placeholder="Paste your XML document here..."></textarea>
+      </div>
+      <div>
+        <div class="editor-header">
+          <label for="valXsdInput"><strong>XSD Schema:</strong></label>
+          <input type="file" id="xsdFileInput" accept=".xsd,.xml" hidden />
+          <button type="button" class="upload-btn" id="uploadXsdBtn">Upload XSD</button>
+        </div>
+        <textarea id="valXsdInput" placeholder="Paste your XSD schema here..."></textarea>
+      </div>
+    </div>
+
+    <button id="validateBtn">Validate XML</button>
+    <div id="validationResult"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
